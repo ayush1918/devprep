@@ -1,0 +1,139 @@
+:root {
+  /* Charcoal & Graphite Surfaces */
+  --bg-app: #0c0d0f;
+  --bg-surface: #131518;
+  --bg-card: #131518;
+  --bg-elevated: #1a1d21;
+  --bg-hover: #21252b;
+  --bg-input: #0e1013;
+  --bg-code: #0a0b0d;
+
+  /* Neutral Borders */
+  --border-subtle: #24272e;
+  --border-medium: #323640;
+  --border-strong: #434856;
+
+  /* Restrained Warm Orange Accent */
+  --accent: #e06c38;
+  --accent-hover: #ee7d4a;
+  --accent-subtle: rgba(224, 108, 56, 0.12);
+  --accent-border: rgba(224, 108, 56, 0.4);
+  --accent-text: #f39c73;
+
+  /* Text Hierarchy */
+  --text-primary: #ededef;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-dim: #52525b;
+  --code-text: #e4e4e7;
+  --output-text: #d4d4d8;
+
+  /* Semantic Status (Muted & Developer-Appropriate) */
+  --success: #3fb950;
+  --success-bg: rgba(63, 185, 80, 0.12);
+  --success-border: rgba(63, 185, 80, 0.35);
+
+  --warning: #d29922;
+  --warning-bg: rgba(210, 153, 34, 0.12);
+  --warning-border: rgba(210, 153, 34, 0.35);
+
+  --danger: #f85149;
+  --danger-bg: rgba(248, 81, 73, 0.12);
+  --danger-border: rgba(248, 81, 73, 0.35);
+
+  --info: #79c0ff;
+  --info-bg: rgba(121, 192, 255, 0.1);
+  --info-border: rgba(121, 192, 255, 0.3);
+
+  /* Syntax Tokens (Dark) */
+  --tok-kw: #e8875b;
+  --tok-str: #98c379;
+  --tok-cmt: #6b7280;
+  --tok-ann: #e5c07b;
+  --tok-num: #d19a66;
+  --tok-type: #7aa2f7;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Tight, Disciplined Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  /* Minimal Shadows (Borders carry hierarchy) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  /* Layout Dimensions */
+  --navbar-height: 56px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 64px;
+
+  /* Motion */
+  --transition-fast: 120ms ease;
+  --transition-base: 180ms ease;
+}
+
+:root[data-theme='light'] {
+  /* Crisp Developer Light Surfaces (Linear / GitHub Light inspired) */
+  --bg-app: #f7f7f8;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #f1f2f5;
+  --bg-hover: #e8eaef;
+  --bg-input: #ffffff;
+  --bg-code: #f6f8fa;
+
+  /* Neutral Borders */
+  --border-subtle: #e4e5e9;
+  --border-medium: #d0d3db;
+  --border-strong: #b4bac6;
+
+  /* Restrained Warm Orange Accent */
+  --accent: #d95b26;
+  --accent-hover: #c24d1b;
+  --accent-subtle: rgba(217, 91, 38, 0.1);
+  --accent-border: rgba(217, 91, 38, 0.35);
+  --accent-text: #c24d1b;
+
+  /* Text Hierarchy */
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-dim: #a1a1aa;
+  --code-text: #1f2328;
+  --output-text: #27272a;
+
+  /* Semantic Status (High-contrast on Light) */
+  --success: #1a7f37;
+  --success-bg: rgba(26, 127, 55, 0.1);
+  --success-border: rgba(26, 127, 55, 0.3);
+
+  --warning: #9a6700;
+  --warning-bg: rgba(154, 103, 0, 0.1);
+  --warning-border: rgba(154, 103, 0, 0.3);
+
+  --danger: #cf222e;
+  --danger-bg: rgba(207, 34, 46, 0.1);
+  --danger-border: rgba(207, 34, 46, 0.3);
+
+  --info: #0969da;
+  --info-bg: rgba(9, 105, 218, 0.1);
+  --info-border: rgba(9, 105, 218, 0.3);
+
+  /* Syntax Tokens (Light) */
+  --tok-kw: #cf511d;
+  --tok-str: #116329;
+  --tok-cmt: #6e7781;
+  --tok-ann: #953800;
+  --tok-num: #0550ae;
+  --tok-type: #0969da;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.12);
+}

@@ -1,0 +1,17 @@
+.netlify
+node_modules/
+dist/
+target/
+*.log
+
+# Environment secrets (keep .env.example tracked, ignore all real .env files)
+.env
+.env.*
+!.env.example
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
