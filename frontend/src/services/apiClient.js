@@ -1,10 +1,16 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+export function normalizeApiBaseUrl(rawUrl) {
+  const base = String(rawUrl || '').trim() || 'http://localhost:8080/api';
+  const cleaned = base.replace(/\/+$/, '');
+  return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+}
+
+const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 12000,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json'
   }

@@ -82,22 +82,29 @@ export function AppDataProvider({ children }) {
       .getPublicCourses()
       .then((list) => {
         if (Array.isArray(list) && list.length > 0) {
-          setCourses(
-            list.map((c) => ({
-              ...c,
-              difficulty: c.difficulty
-                ? c.difficulty.charAt(0) + c.difficulty.slice(1).toLowerCase()
-                : 'Beginner',
-              isPublished: c.published
-            }))
-          );
+          const normalized = list.map((c) => ({
+            ...c,
+            difficulty: c.difficulty
+              ? c.difficulty.charAt(0) + c.difficulty.slice(1).toLowerCase()
+              : 'Beginner',
+            isPublished: c.published
+          }));
+          setCourses((prev) => {
+            const byId = new Map(normalized.map((c) => [c.id, c]));
+            const merged = prev.map((existing) =>
+              byId.has(existing.id) ? { ...existing, ...byId.get(existing.id) } : existing
+            );
+            const existingIds = new Set(prev.map((c) => c.id));
+            const extras = normalized.filter((c) => !existingIds.has(c.id));
+            return [...merged, ...extras];
+          });
         }
       })
       .catch(() => {});
   }, []);
 
   useEffect(() => {
-    if (USE_MOCK_API || !user?.id) return;
+    if (USE_MOCK_API || !user?.id || user?.isGuest) return;
     Promise.allSettled([
       courseApi.getEnrollments(),
       quizApi.listQuizzes({ size: 50 }),
@@ -162,7 +169,7 @@ export function AppDataProvider({ children }) {
         );
       }
     });
-  }, [user?.id]);
+  }, [user?.id, user?.isGuest]);
 
   // Derived student progress helpers
   const userEnrollments = enrollments.filter((e) => e.userId === activeUserId);
@@ -199,7 +206,7 @@ export function AppDataProvider({ children }) {
   const enrollInCourse = (courseId) => {
     const cid = Number(courseId);
     if (isEnrolled(cid)) return;
-    if (!USE_MOCK_API) {
+    if (!USE_MOCK_API && !user?.isGuest) {
       courseApi.enroll(cid).catch(() => {});
     }
     setEnrollments((prev) => [
@@ -221,7 +228,7 @@ export function AppDataProvider({ children }) {
   const toggleLessonComplete = (lessonId) => {
     const lid = Number(lessonId);
     const exists = lessonProgress.some((lp) => lp.userId === activeUserId && lp.lessonId === lid);
-    if (!USE_MOCK_API) {
+    if (!USE_MOCK_API && !user?.isGuest) {
       courseApi.toggleLessonComplete(lid).catch(() => {});
     }
     if (exists) {
@@ -260,7 +267,7 @@ export function AppDataProvider({ children }) {
   const toggleBookmark = (itemType, itemId) => {
     const iid = Number(itemId);
     const existing = getBookmark(itemType, iid);
-    if (!USE_MOCK_API) {
+    if (!USE_MOCK_API && !user?.isGuest) {
       interviewApi.toggleBookmark({ itemType, itemId: iid }).catch(() => {});
     }
     if (existing) {
@@ -284,7 +291,7 @@ export function AppDataProvider({ children }) {
     const existing = getBookmark(itemType, iid);
     const nextStatus =
       existing && existing.revisionStatus === 'REVISED' ? 'PENDING' : 'REVISED';
-    if (!USE_MOCK_API) {
+    if (!USE_MOCK_API && !user?.isGuest) {
       interviewApi
         .updateRevisionStatus({ itemType, itemId: iid, revisionStatus: nextStatus })
         .catch(() => {});
